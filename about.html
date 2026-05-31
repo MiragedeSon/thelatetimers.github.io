@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About – The Late Timers | Greg Beat, Mirage de Son, Julien Couvrechef</title>
+  <meta name="description" content="Meet The Late Timers: Greg_Beat, Mirage de Son and Julien Couvrechef — three musicians from France creating JazzHop, Jazz-Rap and FeelGood music since 2022." />
+  <meta name="keywords" content="The Late Timers, Greg Beat, Mirage de Son, Julien Couvrechef, JazzHop, France, Jazz Rap, FeelGood Music" />
+  <link rel="canonical" href="https://thelatetimers.github.io/about.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0c0a; --surface: #151310; --surface2: #1a1814;
+      --gold: #c9a84c; --gold-light: #e8c97a;
+      --cream: #f0e8d5; --muted: #7a7060; --accent: #d45f2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--cream); font-family: 'DM Mono', monospace; overflow-x: hidden; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(13,12,10,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); text-decoration: none; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+    /* PAGE HEADER */
+    .page-header { padding: 10rem 2rem 3rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1; }
+    .divider { width: 60px; height: 1px; background: var(--gold); margin: 1.5rem 0; }
+
+    /* INTRO */
+    .intro-section { padding: 0 2rem 4rem; max-width: 1100px; margin: 0 auto; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .intro-text p { font-size: 0.83rem; line-height: 1.9; color: rgba(240,232,213,0.75); margin-bottom: 1.2rem; }
+    .intro-img { width: 100%; object-fit: cover; filter: sepia(20%) brightness(0.85); border: 1px solid rgba(201,168,76,0.2); }
+
+    /* MEMBERS */
+    .members-section { padding: 5rem 2rem; background: var(--surface); border-top: 1px solid rgba(201,168,76,0.1); border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .members-inner { max-width: 1100px; margin: 0 auto; }
+    .members-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .member-card { background: var(--bg); border: 1px solid rgba(201,168,76,0.12); overflow: hidden; transition: border-color 0.2s; }
+    .member-card:hover { border-color: rgba(201,168,76,0.4); }
+    .member-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: sepia(15%) brightness(0.8); display: block; }
+    .member-body { padding: 1.5rem; }
+    .member-role { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .member-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; }
+    .member-desc { font-size: 0.75rem; line-height: 1.8; color: rgba(240,232,213,0.65); margin-bottom: 1.2rem; }
+    .member-link { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(201,168,76,0.3); padding-bottom: 0.1rem; transition: color 0.2s; }
+    .member-link:hover { color: var(--gold-light); }
+
+    /* PRESS */
+    .press-section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .press-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .press-item {
+      display: block; text-decoration: none;
+      border: 1px solid rgba(201,168,76,0.12);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+      background: var(--surface);
+    }
+    .press-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .press-item img { width: 100%; height: 120px; object-fit: cover; filter: grayscale(40%) brightness(0.85); display: block; transition: filter 0.3s; }
+    .press-item:hover img { filter: grayscale(0%) brightness(1); }
+
+    /* RADIOS */
+    .radios-section { padding: 0 2rem 5rem; max-width: 1100px; margin: 0 auto; }
+    .radio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .radio-item {
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      border: 1px solid rgba(201,168,76,0.12);
+      background: var(--surface);
+      text-decoration: none;
+      transition: border-color 0.2s;
+      min-height: 80px;
+    }
+    .radio-item:hover { border-color: var(--gold); }
+    .radio-item img { max-width: 100%; max-height: 60px; object-fit: contain; filter: brightness(0.8) grayscale(20%); transition: filter 0.2s; }
+    .radio-item:hover img { filter: brightness(1) grayscale(0%); }
+
+    /* TIPEEE */
+    .support-section {
+      padding: 5rem 2rem;
+      background: var(--surface);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      text-align: center;
+    }
+    .support-inner { max-width: 600px; margin: 0 auto; }
+    .support-text { font-size: 0.85rem; line-height: 1.9; color: rgba(240,232,213,0.7); margin: 1.5rem 0 2rem; }
+    .btn { display: inline-block; padding: 0.85rem 2.5rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; border: 1px solid; transition: all 0.25s; }
+    .btn-primary { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+    .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+
+    footer { padding: 3rem 2rem; border-top: 1px solid rgba(201,168,76,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; max-width: 1100px; margin: 0 auto; }
+    footer p { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+    .footer-social { display: flex; gap: 1.2rem; }
+    .footer-social a { font-size: 0.65rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-social a:hover { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .members-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">The Late Timers</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="tracks.html">Tracks</a></li>
+      <li><a href="collabs.html">Collabs</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+  </nav>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <p class="section-label">Behind the Music</p>
+    <h1 class="page-title">Meet The<br>Late Timers</h1>
+    <div class="divider"></div>
+  </div>
+
+  <!-- INTRO -->
+  <section class="intro-section">
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p>The Late Timers are three guys from France — Greg_Beat, Julien Couvrechef and Mirage de Son — who create groovy tracks in the JazzHop and Jazz-Rap genre.</p>
+        <p>Mirage comes from the 90s underground techno and rave scene, whereas Greg is famous on social media for rapping and creating hip-hop beats. Julien is an experienced and gifted musician playing bass, saxophone and more — and also a teacher at the <a href="https://www.lamaisondelamusique.fr/le-conservatoire" style="color:var(--gold);text-decoration:none;" target="_blank" rel="noopener">Music Academy of Neuilly sur Seine</a>.</p>
+        <p>Together they make a reckless combo showcasing a unique blend of jazz, hip-hop, rap, live music and electronic music.</p>
+        <p>Though coming from different musical backgrounds, the trio shares a love for artists such as DJ Krush, St-Germain, Wax Tailor, DJ Shadow, Massive Attack, A Tribe Called Quest, The Roots, Groove Armada, Kid Loco, and many more.</p>
+      </div>
+      <img
+        class="intro-img"
+        src="https://static.wixstatic.com/media/e30ac4_1c8708cd067c49a38944cdfc7a297a53~mv2.jpg/v1/fill/w_1187,h_768/LTM_Long%20Lighton.jpg"
+        alt="The Late Timers – Greg Beat, Mirage de Son, Julien Couvrechef"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- MEMBERS -->
+  <section class="members-section">
+    <div class="members-inner">
+      <p class="section-label">A Musical Collaboration</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);">Perfect Harmony</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-top:0.8rem;">Coming together in 2022, The Late Timers decided to make music for fun and share it with everyone.</p>
+      <div class="members-grid">
+
+        <div class="member-card">
+          <img
+            class="member-img"
+            src="https://static.wixstatic.com/media/e30ac4_3cef5a25e3e041219ab616362f84612c~mv2.png/v1/crop/x_2047,y_727,w_983,h_459/fill/w_644,h_301/Page%2001%20Cliente%2040%20Cover%20Final%2001.png"
+            alt="Mirage de Son – Composer and Producer"
+            loading="lazy"
+          />
+          <div class="member-body">
+            <p class="member-role">Composer & Producer</p>
+            <h3 class="member-name">Mirage de Son</h3>
+            <p class="member-desc">Bringing Electro, Flow and Instruments together, Mirage uses Machines & Magic to make the final Groove happening.</p>
+            <a class="member-link" href="https://miragedeson.wixsite.com/mirage" target="_blank" rel="noopener">Visit Website →</a>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <img
+            class="member-img"
+            src="https://static.wixstatic.com/media/e30ac4_3cef5a25e3e041219ab616362f84612c~mv2.png/v1/crop/x_1017,y_722,w_1212,h_567/fill/w_644,h_301/Page%2001%20Cliente%2040%20Cover%20Final%2001.png"
+            alt="Greg Beat – Vocalist and Hip Hop producer"
+            loading="lazy"
+          />
+          <div class="member-body">
+            <p class="member-role">Vocalist, Text Writer & Scratch Beat Hip Hop</p>
+            <h3 class="member-name">Greg_Beat</h3>
+            <p class="member-desc">Genuine Multi-Talent, Greg Creates the Beats, the Flow, the Scratch and a Special Touch.</p>
+            <a class="member-link" href="https://www.instagram.com/greg_beat/?hl=en" target="_blank" rel="noopener">Check Instagram →</a>
+          </div>
+        </div>
+
+        <div class="member-card">
+          <img
+            class="member-img"
+            src="https://static.wixstatic.com/media/e30ac4_9c0176f8c4a64c258ca97d845561de35~mv2.jpg/v1/crop/x_2734,y_654,w_1639,h_766/fill/w_644,h_301/LTM_Long.jpg"
+            alt="Julien Couvrechef – Musician, bass and saxophone"
+            loading="lazy"
+          />
+          <div class="member-body">
+            <p class="member-role">Musician</p>
+            <h3 class="member-name">Julien Couvrechef</h3>
+            <p class="member-desc">Julien uses his Natural Gifts and Immense Musical Knowledge to talk to our Souls.</p>
+            <a class="member-link" href="https://youtube.com/playlist?list=PLWuj5SDOk7ux7kJVDlWuCnSphLvV6KiS5" target="_blank" rel="noopener">Discover →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESS -->
+  <section class="press-section">
+    <p class="section-label">On Air</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);">Press & Blogs</h2>
+    <div class="divider"></div>
+    <div class="press-grid">
+      <a class="press-item" href="https://lostinthenordics.com/interview-the-late-timers-main-character/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_0ca73342b145472698c4a6f4a9eac0b5~mv2.jpg/v1/fill/w_280,h_237/LITN%202.jpg" alt="Lost In The Nordics – The Late Timers interview" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://roadie-music.com/curta-um-bom-rap-tradicional-com-mixagens-modernas-em-main-character-o-novo-single-de-the-late-timers/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_ef775c3a011646d2b7d2532c74a154cb~mv2.jpg/v1/fill/w_296,h_219/Roadie%20Music.jpg" alt="Roadie Music – The Late Timers review" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://lessensduson.wordpress.com/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_cb2228aaa298479ca65440593db29631~mv2.jpg/v1/fill/w_289,h_101/sens%20du%20son.jpg" alt="Les Sens du Son – The Late Timers" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://lostinthenordics.com/we-cant-get-enough-of-the-late-timers-and-lex-rushs-main-character-stream-it-here/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_1fd287572e2e461ba481ce27d365116e~mv2.jpg/v1/fill/w_289,h_237/LITN%201.jpg" alt="Lost In The Nordics – The Late Timers & Lex Rush" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://www.freim.tv/radarfreim-why-nuts-the-late-timers-a-days-wait/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_e0f7882dd07a41e2857948d5bb2986f7~mv2.jpg/v1/fill/w_293,h_237/FreimTV.jpg" alt="FreimTV – The Late Timers" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://landonbuford.com/2023/03/17/the-late-timers-x-lex-rushs-soda-pops-a-refreshing-blend-of-jazzhop-and-freestyle-rap/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_89320475f14041e0bce69b53c4a3ebcd~mv2.jpg/v1/fill/w_625,h_357/Landon.jpg" alt="Landon Buford – The Late Timers Soda Pops" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://www.wootmag.com/the-late-timers-reveal-three-new-releases/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_2126de20afc84c8686f49f55c01b64f6~mv2.jpg/v1/fill/w_626,h_582/wootmag.jpg" alt="Woot Magazine – The Late Timers new releases" loading="lazy" />
+      </a>
+      <a class="press-item" href="https://keepwalkingmusic.com/amelias-ones-to-watch-laura-clough-roca-roca-calista-leon-frear-robbie-ayoub-drunken-logic-niseff-mirage-de-son-evelina-kent-danger/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_33f14c37359a43d3a8428168da5b63d9~mv2.jpg/v1/fill/w_281,h_237/Keepwalking.jpg" alt="Keep Walking Music – Mirage de Son ones to watch" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <!-- RADIOS -->
+  <section class="radios-section">
+    <p class="section-label">On Air</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);">Radios, Playlists & Mixes</h2>
+    <div class="divider"></div>
+    <div class="radio-grid">
+      <a class="radio-item" href="https://www.mixcloud.com/DivineRadio/dj-tom-marley-12-04-23/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_a475c76750b146be9ef1417ee1a00de4~mv2.png/v1/fill/w_344,h_150/Divine-Logo-Black1-1.png" alt="Divine Radio" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://www.scannerfm.com/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_ab40b2d03d894d6594aaf2e0e684b6f2~mv2.jpg/v1/fill/w_347,h_82/Scanner.jpg" alt="Scanner FM" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://open.spotify.com/user/1147388402" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_ccd0d2dd0662485682e2daea9c4b59ce~mv2.jpg/v1/fill/w_352,h_117/vinylhoops.jpg" alt="Vinyl Hoops Spotify Playlist" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://soundcloud.com/neptismusic" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_ae2e07e4d10c4e81852d6fe40654de30~mv2.jpg/v1/fill/w_345,h_136/Neptis.jpg" alt="Neptis Music" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://open.spotify.com/user/ta5sxx4atzgqmvznj9mlfy2hk" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_ee9afe69031646358325796403fd5810~mv2.jpg/v1/fill/w_345,h_102/02Nomad.jpg" alt="Nomad Spotify Playlist" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://www.mixcloud.com/samsellers/say-word-selects-ep-39/" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_93f6d58a3252489fa6aeee5bd49b897e~mv2.jpg/v1/fill/w_610,h_196/SamSellers.jpg" alt="Sam Sellers – Say Word Selects" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://open.spotify.com/playlist/3FzpzvTsP5jTJMHLj6nZZ0" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_cb03882f2d3e463d86812efbc29d7ea4~mv2.jpg/v1/fill/w_238,h_235/01bestmusic.jpg" alt="Best Music Spotify Playlist" loading="lazy" />
+      </a>
+      <a class="radio-item" href="https://open.spotify.com/playlist/0DgNlA5NDzypmPbXZnE4pY" target="_blank" rel="noopener">
+        <img src="https://static.wixstatic.com/media/e30ac4_396a87f306e4471485ad1a577a6b19cc~mv2.jpg/v1/fill/w_237,h_229/Treino.jpg" alt="Treino Spotify Playlist" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="support-section">
+    <div class="support-inner">
+      <p class="section-label">Support Us</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.5rem);">Be part of the project</h2>
+      <p class="support-text">Support The Late Timers' musical journey by funding us on Tipeee. Every contribution helps us create more FeelGood music for you.</p>
+      <a class="btn btn-primary" href="https://en.tipeee.com/the-late-timers" target="_blank" rel="noopener">Support on Tipeee ❤</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>©2022 TheLateTimers — All Rights Reserved</p>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@thelatetimers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/artist/5W5bV8CoAq9oDi60xPzjMa" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://twitter.com/LateTimers" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://miragedeson.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
+    </div>
+  </footer>
+
+</body>
+</html>
