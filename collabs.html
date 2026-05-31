@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collabs – The Late Timers | Collaborations & Features</title>
+  <meta name="description" content="Discover The Late Timers' collaborative tracks and features with artists like Lex Rush, Manon D, Greg Beat, Sabine Kouli and more." />
+  <link rel="canonical" href="https://thelatetimers.github.io/collabs.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0d0c0a;--surface:#151310;--gold:#c9a84c;--gold-light:#e8c97a;--cream:#f0e8d5;--muted:#7a7060; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{background:var(--bg);color:var(--cream);font-family:'DM Mono',monospace;overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(13,12,10,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);}
+    .nav-logo{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold);text-decoration:none;}
+    .nav-links{display:flex;gap:2rem;list-style:none;}
+    .nav-links a{color:var(--muted);text-decoration:none;font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.2s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+    .page-header{padding:10rem 2rem 4rem;max-width:1100px;margin:0 auto;}
+    .section-label{font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;}
+    .page-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,5rem);line-height:1;}
+    .divider{width:60px;height:1px;background:var(--gold);margin:1.5rem 0;}
+    .page-sub{font-size:0.8rem;color:var(--muted);letter-spacing:0.1em;}
+    .collabs-section{padding:2rem 2rem 6rem;max-width:1100px;margin:0 auto;}
+    .collab-list{display:flex;flex-direction:column;gap:1px;margin-top:2rem;}
+    .collab-row{
+      display:flex;align-items:center;gap:1.5rem;
+      padding:1.2rem 1.5rem;
+      background:var(--surface);
+      border-left:2px solid transparent;
+      text-decoration:none;color:var(--cream);
+      transition:border-color 0.2s,background 0.2s;
+    }
+    .collab-row:hover{border-left-color:var(--gold);background:rgba(201,168,76,0.05);}
+    .collab-num{font-size:0.65rem;color:var(--muted);min-width:2rem;}
+    .collab-name{flex:1;font-size:0.85rem;letter-spacing:0.05em;}
+    .collab-feat{font-size:0.7rem;color:var(--muted);letter-spacing:0.05em;}
+    .collab-arrow{font-size:0.7rem;color:var(--gold);opacity:0;transition:opacity 0.2s;}
+    .collab-row:hover .collab-arrow{opacity:1;}
+    footer{padding:3rem 2rem;border-top:1px solid rgba(201,168,76,0.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;max-width:1100px;margin:0 auto;}
+    footer p{font-size:0.65rem;color:var(--muted);}
+    .footer-social{display:flex;gap:1.2rem;}
+    .footer-social a{font-size:0.65rem;color:var(--muted);text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;}
+    .footer-social a:hover{color:var(--gold);}
+    @media(max-width:768px){nav{padding:1rem 1.5rem;}.nav-links{display:none;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html">The Late Timers</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tracks.html">Tracks</a></li>
+      <li><a href="collabs.html" class="active">Collabs</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+  </nav>
+
+  <div class="page-header">
+    <p class="section-label">Featuring</p>
+    <h1 class="page-title">Our Collabs</h1>
+    <div class="divider"></div>
+    <p class="page-sub">Collaborative tracks & features</p>
+  </div>
+
+  <section class="collabs-section">
+    <div class="collab-list">
+      <a class="collab-row" href="https://distrokid.com/hyperfollow/thelatetimers/soda-pops-feat-lex-rush" target="_blank" rel="noopener">
+        <span class="collab-num">01</span>
+        <span class="collab-name">Soda Pops</span>
+        <span class="collab-feat">feat. Lex Rush</span>
+        <span class="collab-arrow">→ Stream</span>
+      </a>
+      <a class="collab-row" href="https://distrokid.com/hyperfollow/thelatetimers/let-it-go-feat-manon-d--greg-beat" target="_blank" rel="noopener">
+        <span class="collab-num">02</span>
+        <span class="collab-name">Let It Go</span>
+        <span class="collab-feat">feat. Manon D & Greg Beat</span>
+        <span class="collab-arrow">→ Stream</span>
+      </a>
+      <a class="collab-row" href="https://distrokid.com/hyperfollow/thelatetimers/power-fame--gold-feat-sabine-kouli-greg-beat-remix" target="_blank" rel="noopener">
+        <span class="collab-num">03</span>
+        <span class="collab-name">Power Fame & Gold</span>
+        <span class="collab-feat">feat. Sabine Kouli (Greg Beat Remix)</span>
+        <span class="collab-arrow">→ Stream</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>©2022 TheLateTimers — All Rights Reserved</p>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@thelatetimers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/artist/5W5bV8CoAq9oDi60xPzjMa" target="_blank" rel="noopener">Spotify</a>
+    </div>
+  </footer>
+</body>
+</html>

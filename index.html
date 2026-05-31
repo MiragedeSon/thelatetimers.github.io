@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Late Timers – FeelGood Music, JazzHop & Chill Vibes</title>
+  <meta name="description" content="The Late Timers: we make FeelGood Music, JazzHop and more. Stream our tracks on Spotify, Apple Music, Deezer and more." />
+  <meta name="keywords" content="The Late Timers, JazzHop, FeelGood Music, Chill Music, Lo-Fi, Jazz Hip Hop" />
+  <meta property="og:title" content="The Late Timers – FeelGood Music & JazzHop" />
+  <meta property="og:description" content="The Late Timers: we make FeelGood Music, JazzHop and more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://thelatetimers.github.io" />
+  <link rel="canonical" href="https://thelatetimers.github.io" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0c0a;
+      --surface: #151310;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --cream: #f0e8d5;
+      --muted: #7a7060;
+      --accent: #d45f2e;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(13,12,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-social { display: flex; gap: 0.8rem; align-items: center; }
+    .nav-social a { color: var(--muted); text-decoration: none; font-size: 0.7rem; letter-spacing: 0.1em; transition: color 0.2s; }
+    .nav-social a:hover { color: var(--gold-light); }
+
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      position: relative;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 70%, rgba(212,95,46,0.05) 0%, transparent 60%);
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      line-height: 0.95;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.4s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.6s forwards;
+    }
+    .hero-cta {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.8s forwards;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(201,168,76,0.4);
+      color: var(--cream);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      font-size: 0.65rem; letter-spacing: 0.2em; color: var(--muted);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 1s 1.2s forwards;
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+      margin: 0.5rem auto 0;
+    }
+
+    /* ---- ABOUT SECTION ---- */
+    .section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    .about-text p {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: rgba(240,232,213,0.7);
+      margin-bottom: 1.2rem;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      filter: sepia(30%) brightness(0.85);
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    /* ---- STREAMING LINKS ---- */
+    .streaming {
+      padding: 5rem 2rem;
+      background: var(--surface);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .streaming-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .streaming-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .stream-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      background: rgba(201,168,76,0.04);
+    }
+    .stream-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    /* ---- TRACKS ---- */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .track-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: border-color 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+    .track-card:hover { border-color: var(--gold); }
+    .track-card img {
+      width: 100%; aspect-ratio: 1; display: block;
+      object-fit: cover;
+      filter: brightness(0.9);
+      transition: transform 0.4s, filter 0.3s;
+    }
+    .track-card:hover img { transform: scale(1.04); filter: brightness(1); }
+    .track-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,12,10,0.8) 0%, transparent 50%);
+      display: flex; align-items: flex-end; padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .track-card:hover .track-overlay { opacity: 1; }
+    .track-overlay span {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ---- CONTACT ---- */
+    .contact-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding-bottom: 0.3rem;
+      transition: color 0.2s;
+    }
+    .contact-email:hover { color: var(--gold-light); }
+
+    /* ---- FOOTER ---- */
+    footer {
+      padding: 3rem 2rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    footer p { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; }
+    .footer-social { display: flex; gap: 1.2rem; }
+    .footer-social a {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-social a:hover { color: var(--gold); }
+
+    /* ---- DIVIDER ---- */
+    .divider {
+      width: 60px; height: 1px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="index.html">The Late Timers</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="tracks.html">Tracks</a></li>
+      <li><a href="collabs.html">Collabs</a></li>
+      <li><a href="links.html">Links</a></li>
+    </ul>
+    <div class="nav-social">
+      <a href="https://www.youtube.com/@thelatetimers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/artist/5W5bV8CoAq9oDi60xPzjMa" target="_blank" rel="noopener">Spotify</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <p class="hero-eyebrow">FeelGood Music · JazzHop · Chill</p>
+      <h1 class="hero-title">The <em>Late</em><br>Timers</h1>
+      <p class="hero-sub">Music for your Soul</p>
+      <div class="hero-cta">
+        <a href="tracks.html" class="btn btn-primary">Listen Now</a>
+        <a href="collabs.html" class="btn btn-outline">Our Collabs</a>
+      </div>
+    </div>
+    <span class="hero-scroll">Scroll</span>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <p class="section-label">About</p>
+    <h2 class="section-title">Who We Are</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>The Late Timers is a music project dedicated to crafting FeelGood sounds: a blend of JazzHop, Lo-Fi, and soulful vibes designed to soundtrack your best moments.</p>
+        <p>Our music lives at the intersection of warmth and groove — think late-night sessions, golden hour drives, and the feeling that everything is going to be just fine.</p>
+        <p>Available on all major streaming platforms: Spotify, Apple Music, Deezer, Tidal, Amazon Music and more.</p>
+        <a href="tracks.html" class="btn btn-outline" style="margin-top:1rem">Discover Our Tracks</a>
+      </div>
+      <img
+        class="about-img"
+        src="https://static.wixstatic.com/media/e30ac4_99a968f154d74699bdf73f378a93417f~mv2.jpg/v1/fill/w_600,h_600,al_c,q_80/e30ac4_99a968f154d74699bdf73f378a93417f~mv2.jpg"
+        alt="The Late Timers – FeelGood Music"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- STREAMING -->
+  <div class="streaming">
+    <div class="streaming-inner">
+      <p class="section-label">Stream & Support</p>
+      <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2.2rem)">Find Us Everywhere</h2>
+      <div class="streaming-grid">
+        <a class="stream-link" href="https://open.spotify.com/artist/5W5bV8CoAq9oDi60xPzjMa" target="_blank" rel="noopener">🎵 Spotify</a>
+        <a class="stream-link" href="https://music.apple.com/us/artist/the-late-timers/1661080101" target="_blank" rel="noopener">🍎 Apple Music</a>
+        <a class="stream-link" href="https://www.deezer.com/en/artist/195762927" target="_blank" rel="noopener">🎧 Deezer</a>
+        <a class="stream-link" href="https://listen.tidal.com/artist/36496956" target="_blank" rel="noopener">🌊 Tidal</a>
+        <a class="stream-link" href="https://music.amazon.de/artists/B0BRL6L666/the-late-timers" target="_blank" rel="noopener">📦 Amazon Music</a>
+        <a class="stream-link" href="https://miragedeson.bandcamp.com/" target="_blank" rel="noopener">🎸 Bandcamp</a>
+        <a class="stream-link" href="https://www.youtube.com/@thelatetimers" target="_blank" rel="noopener">▶ YouTube</a>
+        <a class="stream-link" href="https://en.tipeee.com/the-late-timers/" target="_blank" rel="noopener">❤ Support on Tipeee</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <p class="section-label">Contact</p>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="divider"></div>
+    <div class="contact-wrap">
+      <p style="font-size:0.8rem;color:rgba(240,232,213,0.6);line-height:1.8">For collabs, bookings or any question — drop us a line.</p>
+      <a class="contact-email" href="mailto:thelatetimers@gmail.com">thelatetimers@gmail.com</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>©2022 TheLateTimers — All Rights Reserved</p>
+    <div class="footer-social">
+      <a href="https://www.youtube.com/@thelatetimers" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://open.spotify.com/artist/5W5bV8CoAq9oDi60xPzjMa" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://twitter.com/LateTimers" target="_blank" rel="noopener">Twitter</a>
+      <a href="https://miragedeson.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
+    </div>
+  </footer>
+
+</body>
+</html>
